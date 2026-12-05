@@ -17,7 +17,7 @@ const _tmpTarget = new THREE.Vector3();
 // 照片跟锥面的关系：1.02 倍锥半径 + 0.02 外移，正好贴住不穿模
 const PHOTO_CONE_GAP = 1.02;
 // 树上小照片的放大系数：基准 0.94 → 1.12（+19%），远看能认出画面内容
-const PHOTO_TREE_SCALE_BOOST = 1.55;   // 树上照片再放大一档：1.19 时只有约 15px，看不清画面
+const PHOTO_TREE_SCALE_BOOST = 1.30;   // 树上照片比原尺寸放大 30%：1.55 时压到相邻两张，缩一点更透气
 const _invMatrix = new THREE.Matrix4();
 const _camLocal = new THREE.Vector3();
 const _tmpDir = new THREE.Vector3();

@@ -262,14 +262,21 @@ export function addPhotoToScene(texture, meta = null) {
     const frame = new THREE.Mesh(FRAME_GEO, FRAME_MAT);
     frame.scale.set(width / 1.2, height / 1.2, 1);
 
+    // 照片只做单面：以前是 DoubleSide，从树背面看过去也能看到照片内容，像张悬空底片。
     const photo = new THREE.Mesh(
         new THREE.PlaneGeometry(width, height),
-        new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide })
+        new THREE.MeshBasicMaterial({ map: texture, side: THREE.FrontSide })
     );
-    photo.position.z = 0.03;   // 落在 0.06 厚的框体中间：正面盖住内孔，背面也透得出来
+    photo.position.z = 0.03;   // 落在 0.06 厚的框体中间：正面盖住内孔
+
+    // 背板：跟相框同一份材质（香槟金 + 微弱自发光），挡住从背后露出来的画面。
+    // 法线绕 Y 转 180°，朝后；z 压在框体背面上一点，避免和框体共面闪烁。
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(width, height), FRAME_MAT);
+    back.rotation.y = Math.PI;
+    back.position.z = -0.028;
 
     const group = new THREE.Group();
-    group.add(frame, photo);
+    group.add(frame, photo, back);
     group.scale.setScalar(PHOTO_BASE_SCALE);
     // 记死基准尺寸：飞行曲线一律用这个值当起止，不要读 mesh.scale.x。
     // 读当前值的话，一趟「飞出（放大 2.3 倍）→ 收回」中途被打断，基准就会被记成 0.64，
